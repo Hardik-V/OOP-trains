@@ -12,9 +12,31 @@ import unsw.response.models.*;
  * The method signatures here are provided for you. Do NOT change the method signatures.
  */
 public class TrainsController {
-    // Add any fields here if necessary
+    private ArrayList<Station> stations;
+
+    public TrainsController() {
+        this.stations = new ArrayList<>();
+    }
+
     public void createStation(String stationId, String type, double x, double y) {
-        // Todo: Task ai
+        Station station = null;
+
+        switch (type) {
+        case "PassengerStation":
+            station = new PassengerStation(stationId, x, y);
+            break;
+        case "CargoStation":
+            station = new CargoStation(stationId, x, y);
+            break;
+        case "CentralStation":
+            station = new CentralStation(stationId, x, y);
+            break;
+        case "DepotStation":
+            station = new DepotStation(stationId, x, y);
+            break;
+        }
+
+        stations.add(station);
     }
 
     public void createTrack(String trackId, String fromStationId, String toStationId) {
