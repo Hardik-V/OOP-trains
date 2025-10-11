@@ -1,4 +1,4 @@
-package unsw.trains.Stations;
+package unsw.trains.stations;
 
 import unsw.utils.Position;
 

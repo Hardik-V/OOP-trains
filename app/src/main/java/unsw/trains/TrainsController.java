@@ -5,11 +5,11 @@ import java.util.List;
 
 import unsw.exceptions.InvalidRouteException;
 import unsw.response.models.*;
-import unsw.trains.Stations.CargoStation;
-import unsw.trains.Stations.CentralStation;
-import unsw.trains.Stations.DepotStation;
-import unsw.trains.Stations.PassengerStation;
-import unsw.trains.Stations.Station;
+import unsw.trains.stations.CargoStation;
+import unsw.trains.stations.CentralStation;
+import unsw.trains.stations.DepotStation;
+import unsw.trains.stations.PassengerStation;
+import unsw.trains.stations.Station;
 
 /**
  * The controller for the Trains system.
