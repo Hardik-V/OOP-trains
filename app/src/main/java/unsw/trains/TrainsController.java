@@ -10,6 +10,8 @@ import unsw.trains.stations.CentralStation;
 import unsw.trains.stations.DepotStation;
 import unsw.trains.stations.PassengerStation;
 import unsw.trains.stations.Station;
+import unsw.trains.tracks.NormalTrack;
+import unsw.trains.tracks.Track;
 
 /**
  * The controller for the Trains system.
@@ -18,9 +20,11 @@ import unsw.trains.stations.Station;
  */
 public class TrainsController {
     private ArrayList<Station> stations;
+    private ArrayList<Track> tracks;
 
     public TrainsController() {
         this.stations = new ArrayList<>();
+        this.tracks = new ArrayList<>();
     }
 
     public void createStation(String stationId, String type, double x, double y) {
@@ -45,7 +49,10 @@ public class TrainsController {
     }
 
     public void createTrack(String trackId, String fromStationId, String toStationId) {
-        // Todo: Task aii
+        Track track = new NormalTrack(trackId, fromStationId, toStationId);
+        // Todo: add support for other tracks
+        tracks.add(track);
+
     }
 
     public void createTrain(String trainId, String type, String stationId, List<String> route)
