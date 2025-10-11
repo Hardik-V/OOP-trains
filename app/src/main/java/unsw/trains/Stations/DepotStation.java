@@ -1,4 +1,4 @@
-package unsw.trains;
+package unsw.trains.Stations;
 
 public class DepotStation extends Station {
     public DepotStation(String id, double x, double y) {
