@@ -12,6 +12,10 @@ import unsw.trains.stations.PassengerStation;
 import unsw.trains.stations.Station;
 import unsw.trains.tracks.NormalTrack;
 import unsw.trains.tracks.Track;
+import unsw.trains.trains.Train;
+import unsw.trains.trains.PassengerTrain;
+import unsw.trains.trains.CargoTrain;
+import unsw.trains.trains.BulletTrain;
 
 /**
  * The controller for the Trains system.
@@ -21,10 +25,12 @@ import unsw.trains.tracks.Track;
 public class TrainsController {
     private ArrayList<Station> stations;
     private ArrayList<Track> tracks;
+    private ArrayList<Train> trains;
 
     public TrainsController() {
         this.stations = new ArrayList<>();
         this.tracks = new ArrayList<>();
+        this.trains = new ArrayList<>();
     }
 
     public void createStation(String stationId, String type, double x, double y) {
@@ -43,6 +49,8 @@ public class TrainsController {
         case "DepotStation":
             station = new DepotStation(stationId, x, y);
             break;
+        default:
+            return;
         }
 
         stations.add(station);
@@ -55,9 +63,84 @@ public class TrainsController {
 
     }
 
+    private boolean isTrackBetween(String station1, String station2) {
+        for (Track t : tracks) {
+            String from = t.getFromStationId();
+            String to = t.getToStationId();
+            if ((from.equals(station1) && to.equals(station2)) || (from.equals(station2) && to.equals(station1))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isCyclicalRoute(List<String> route) {
+        if (route.size() < 3) {
+            return false;
+        }
+        return isTrackBetween(route.get(0), route.get(route.size() - 1));
+    }
+
+    private boolean hasAllConsecutiveTracks(List<String> route) {
+        for (int i = 0; i < route.size() - 1; i++) {
+            if (!isTrackBetween(route.get(i), route.get(i + 1))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String getRouteType(List<String> route) {
+        if (!hasAllConsecutiveTracks(route)) {
+            return "invalid";
+        } else if (isCyclicalRoute(route)) {
+            return "cyclical";
+        } else {
+            return "linear";
+        }
+    }
+
+    private Station findStationById(String stationId) {
+        for (Station st : stations) {
+            if (st.getStationId().equals(stationId)) {
+                return st;
+            }
+        }
+        return null;
+    }
+
     public void createTrain(String trainId, String type, String stationId, List<String> route)
             throws InvalidRouteException {
-        // Todo: Task aiii
+        Station station = findStationById(stationId);
+        if (station != null && station.isFull()) {
+            return;
+        }
+
+        String routeType = getRouteType(route);
+        if ((type.equals("PassengerTrain") || type.equals("CargoTrain")) && routeType.equals("cyclical")) {
+            throw new InvalidRouteException("Invalid train type on cyclical route");
+        }
+
+        Train train = null;
+        switch (type) {
+        case "PassengerTrain":
+            train = new PassengerTrain(trainId, stationId, route);
+            break;
+        case "CargoTrain":
+            train = new CargoTrain(trainId, stationId, route);
+            break;
+        case "BulletTrain":
+            train = new BulletTrain(trainId, stationId, route);
+            break;
+        default:
+            return;
+        }
+
+        if (station != null) {
+            train.setPosition(station.getPosition());
+        }
+
+        trains.add(train);
     }
 
     public List<String> listStationIds() {
