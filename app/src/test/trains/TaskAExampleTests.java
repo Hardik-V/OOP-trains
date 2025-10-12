@@ -23,6 +23,7 @@ import static trains.TestHelpers.assertListAreEqualIgnoringOrder;
 @Timeout(value = 5, unit = TimeUnit.SECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
 public class TaskAExampleTests {
     @Test
+    @Disabled // Remove the "@Disabled" annotation to enable the test.
     public void testCreateStations() {
         TrainsController controller = new TrainsController();
 

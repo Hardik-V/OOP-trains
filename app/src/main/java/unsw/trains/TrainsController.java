@@ -16,6 +16,8 @@ import unsw.trains.trains.Train;
 import unsw.trains.trains.PassengerTrain;
 import unsw.trains.trains.CargoTrain;
 import unsw.trains.trains.BulletTrain;
+import unsw.utils.Position;
+import unsw.utils.TrackType;
 
 /**
  * The controller for the Trains system.
@@ -33,36 +35,7 @@ public class TrainsController {
         this.trains = new ArrayList<>();
     }
 
-    public void createStation(String stationId, String type, double x, double y) {
-        Station station = null;
-
-        switch (type) {
-        case "PassengerStation":
-            station = new PassengerStation(stationId, x, y);
-            break;
-        case "CargoStation":
-            station = new CargoStation(stationId, x, y);
-            break;
-        case "CentralStation":
-            station = new CentralStation(stationId, x, y);
-            break;
-        case "DepotStation":
-            station = new DepotStation(stationId, x, y);
-            break;
-        default:
-            return;
-        }
-
-        stations.add(station);
-    }
-
-    public void createTrack(String trackId, String fromStationId, String toStationId) {
-        Track track = new NormalTrack(trackId, fromStationId, toStationId);
-        // Todo: add support for other tracks
-        tracks.add(track);
-
-    }
-
+    // helper functions
     private boolean isTrackBetween(String station1, String station2) {
         for (Track t : tracks) {
             String from = t.getFromStationId();
@@ -107,6 +80,54 @@ public class TrainsController {
             }
         }
         return null;
+    }
+
+    private Track findTrackById(String trackId) {
+        for (Track track : tracks) {
+            if (track.getTrackId().equals(trackId)) {
+                return track;
+            }
+        }
+        return null;
+    }
+
+    private Train findTrainById(String trainId) {
+        for (Train train : trains) {
+            if (train.getTrainId().equals(trainId)) {
+                return train;
+            }
+        }
+        return null;
+    }
+
+    public void createStation(String stationId, String type, double x, double y) {
+        Station station = null;
+
+        switch (type) {
+        case "PassengerStation":
+            station = new PassengerStation(stationId, x, y);
+            break;
+        case "CargoStation":
+            station = new CargoStation(stationId, x, y);
+            break;
+        case "CentralStation":
+            station = new CentralStation(stationId, x, y);
+            break;
+        case "DepotStation":
+            station = new DepotStation(stationId, x, y);
+            break;
+        default:
+            return;
+        }
+
+        stations.add(station);
+    }
+
+    public void createTrack(String trackId, String fromStationId, String toStationId) {
+        Track track = new NormalTrack(trackId, fromStationId, toStationId);
+        // Todo: add support for other tracks
+        tracks.add(track);
+
     }
 
     public void createTrain(String trainId, String type, String stationId, List<String> route)
@@ -168,18 +189,36 @@ public class TrainsController {
     }
 
     public TrainInfoResponse getTrainInfo(String trainId) {
-        // Todo: Task avii
-        return null;
+        Train train = findTrainById(trainId);
+        String location = train.getStationId();
+        String type = train.getType();
+        Position position = train.getPosition();
+
+        return new TrainInfoResponse(trainId, location, type, position);
     }
 
     public StationInfoResponse getStationInfo(String stationId) {
-        // Todo: Task aviii
-        return null;
+        Station station = findStationById(stationId);
+        String type = station.getClass().getSimpleName();
+        Position position = station.getPosition();
+
+        List<TrainInfoResponse> trainInfos = new ArrayList<>();
+        for (Train train : station.getTrains()) {
+            TrainInfoResponse trainInfo = new TrainInfoResponse(train.getTrainId(), train.getStationId(),
+                    train.getType(), train.getPosition());
+            trainInfos.add(trainInfo);
+        }
+        return new StationInfoResponse(stationId, type, position, trainInfos);
     }
 
     public TrackInfoResponse getTrackInfo(String trackId) {
-        // Todo: Task aix
-        return null;
+        Track track = findTrackById(trackId);
+        String fromStationId = track.getFromStationId();
+        String toStationId = track.getToStationId();
+        TrackType type = TrackType.NORMAL;
+        int durability = 10;
+
+        return new TrackInfoResponse(trackId, fromStationId, toStationId, type, durability);
     }
 
     public void simulate() {
