@@ -101,9 +101,9 @@ public class TrainsController {
     }
 
     private Station findStationById(String stationId) {
-        for (Station st : stations) {
-            if (st.getStationId().equals(stationId)) {
-                return st;
+        for (Station station : stations) {
+            if (station.getStationId().equals(stationId)) {
+                return station;
             }
         }
         return null;
@@ -144,18 +144,27 @@ public class TrainsController {
     }
 
     public List<String> listStationIds() {
-        // Todo: Task aiv
-        return new ArrayList<>();
+        List<String> ids = new ArrayList<>();
+        for (Station station : stations) {
+            ids.add(station.getStationId());
+        }
+        return ids;
     }
 
     public List<String> listTrackIds() {
-        // Todo: Task av
-        return new ArrayList<>();
+        List<String> ids = new ArrayList<>();
+        for (Track track : tracks) {
+            ids.add(track.getTrackId());
+        }
+        return ids;
     }
 
     public List<String> listTrainIds() {
-        // Todo: Task avi
-        return new ArrayList<>();
+        List<String> ids = new ArrayList<>();
+        for (Train train : trains) {
+            ids.add(train.getTrainId());
+        }
+        return ids;
     }
 
     public TrainInfoResponse getTrainInfo(String trainId) {
