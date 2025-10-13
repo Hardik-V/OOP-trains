@@ -6,6 +6,9 @@ import java.util.List;
 
 import unsw.exceptions.InvalidRouteException;
 import unsw.response.models.*;
+import unsw.trains.loads.Cargo;
+import unsw.trains.loads.Load;
+import unsw.trains.loads.Passenger;
 import unsw.trains.stations.CargoStation;
 import unsw.trains.stations.CentralStation;
 import unsw.trains.stations.DepotStation;
@@ -29,11 +32,13 @@ public class TrainsController {
     private ArrayList<Station> stations;
     private ArrayList<Track> tracks;
     private ArrayList<Train> trains;
+    private ArrayList<Load> loads;
 
     public TrainsController() {
         this.stations = new ArrayList<>();
         this.tracks = new ArrayList<>();
         this.trains = new ArrayList<>();
+        this.loads = new ArrayList<>();
     }
 
     // helper functions
@@ -195,7 +200,12 @@ public class TrainsController {
         String type = train.getType();
         Position position = train.getPosition();
 
-        return new TrainInfoResponse(trainId, location, type, position);
+        List<LoadInfoResponse> loadInfos = new ArrayList<>();
+        for (Load load : train.getLoads()) {
+            loadInfos.add(new LoadInfoResponse(load.getLoadId(), load.getType()));
+        }
+
+        return new TrainInfoResponse(trainId, location, type, position, loadInfos);
     }
 
     public StationInfoResponse getStationInfo(String stationId) {
@@ -203,13 +213,18 @@ public class TrainsController {
         String type = station.getClass().getSimpleName();
         Position position = station.getPosition();
 
+        List<LoadInfoResponse> loadInfos = new ArrayList<>();
+        for (Load load : station.getLoads()) {
+            loadInfos.add(new LoadInfoResponse(load.getLoadId(), load.getType()));
+        }
+
         List<TrainInfoResponse> trainInfos = new ArrayList<>();
         for (Train train : station.getTrains()) {
             TrainInfoResponse trainInfo = new TrainInfoResponse(train.getTrainId(), train.getStationId(),
                     train.getType(), train.getPosition());
             trainInfos.add(trainInfo);
         }
-        return new StationInfoResponse(stationId, type, position, trainInfos);
+        return new StationInfoResponse(stationId, type, position, loadInfos, trainInfos);
     }
 
     public TrackInfoResponse getTrackInfo(String trackId) {
@@ -224,25 +239,67 @@ public class TrainsController {
 
     public void simulate() {
         Collections.sort(trains);
+
         for (Train train : trains) {
-            Position destination = findStationById(train.getNextStationId()).getPosition();
+            String nextStationId = train.getNextStationId();
+            Station nextStation = findStationById(nextStationId);
+            Position destination = nextStation.getPosition();
             Position currentPos = train.getPosition();
             double speed = train.getSpeed();
 
             if (currentPos.isInBound(destination, speed)) {
-                Station oldStation = findStationById(train.getStationId());
-                if (oldStation != null) {
-                    oldStation.removeTrain(train);
+                if (nextStation.isFull()) {
+                    continue;
                 }
+
+                Station currentStation = findStationById(train.getStationId());
+                if (currentStation != null) {
+                    currentStation.removeTrain(train);
+                }
+
                 train.setPosition(destination);
                 train.moveToNextStation();
+                nextStation.addTrain(train);
 
-                Station newStation = findStationById(train.getStationId());
-                if (newStation != null) {
-                    newStation.addTrain(train);
-                }
             } else {
                 train.setPosition(currentPos.calculateNewPosition(destination, speed));
+            }
+        }
+
+        for (Train train : trains) {
+            List<Load> loadsToRemove = new ArrayList<>();
+            for (Load load : train.getLoads()) {
+                if (load.getDestinationStationId().equals(train.getStationId())) {
+                    loadsToRemove.add(load);
+                }
+            }
+            for (Load load : loadsToRemove) {
+                train.removeLoad(load);
+                loads.remove(load);
+            }
+        }
+
+        for (Station station : stations) {
+            List<Train> trainsAtStation = new ArrayList<>(station.getTrains());
+            Collections.sort(trainsAtStation);
+
+            for (Train train : trainsAtStation) {
+                List<Load> stationLoads = new ArrayList<>(station.getLoads());
+                stationLoads.sort((l1, l2) -> l1.getLoadId().compareTo(l2.getLoadId()));
+
+                for (Load load : stationLoads) {
+                    boolean canCarry = false;
+                    if (load.getType().equals("Passenger") && train.canCarryPassengers()) {
+                        canCarry = true;
+                    } else if (load.getType().equals("Cargo") && train.canCarryCargo()) {
+                        canCarry = true;
+                    }
+
+                    if (canCarry && train.hasCapacity(load) && train.isStationInRoute(load.getDestinationStationId())) {
+                        train.addLoad(load);
+                        station.removeLoad(load);
+                    }
+                }
             }
         }
     }
@@ -258,11 +315,15 @@ public class TrainsController {
     }
 
     public void createPassenger(String startStationId, String destStationId, String passengerId) {
-        // Todo: Task bii
+        Load load = new Passenger(passengerId, startStationId, destStationId);
+        loads.add(load);
+        findStationById(startStationId).addLoad(load);
     }
 
     public void createCargo(String startStationId, String destStationId, String cargoId, int weight) {
-        // Todo: Task bii
+        Load load = new Cargo(cargoId, startStationId, destStationId, weight);
+        loads.add(load);
+        findStationById(startStationId).addLoad(load);
     }
 
     public void createPerishableCargo(String startStationId, String destStationId, String cargoId, int weight,

@@ -3,6 +3,7 @@ package unsw.trains.stations;
 import java.util.ArrayList;
 import java.util.List;
 
+import unsw.trains.loads.Load;
 import unsw.trains.trains.Train;
 import unsw.utils.Position;
 
@@ -11,12 +12,14 @@ public abstract class Station {
     private Position position;
     private int maxTrains;
     private ArrayList<Train> trains;
+    private ArrayList<Load> loads;
 
     public Station(String stationId, double x, double y, int maxTrains) {
         this.stationId = stationId;
         this.position = new Position(x, y);
         this.maxTrains = maxTrains;
         this.trains = new ArrayList<Train>();
+        this.loads = new ArrayList<Load>();
     }
 
     public String getStationId() {
@@ -49,4 +52,19 @@ public abstract class Station {
         trains.remove(train);
     }
 
+    public List<Load> getLoads() {
+        return loads;
+    }
+
+    public void addLoad(Load load) {
+        loads.add(load);
+    }
+
+    public void removeLoad(Load load) {
+        loads.remove(load);
+    }
+
+    public abstract boolean canStorePassengers();
+
+    public abstract boolean canStoreCargo();
 }

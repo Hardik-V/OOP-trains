@@ -1,6 +1,9 @@
 package unsw.trains.trains;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import unsw.trains.loads.Load;
 import unsw.utils.Position;
 
 public abstract class Train implements Comparable<Train> {
@@ -9,20 +12,21 @@ public abstract class Train implements Comparable<Train> {
     private String currentStationId;
     private List<String> route;
     private Position position;
-    private double speed;
+    protected double baseSpeed;
     private int maxCapacity;
     private String routeType;
     private int routeIndex;
     private boolean forward = true;
+    private ArrayList<Load> loads;
 
-    public Train(String trainId, String type, String stationId, List<String> route, double speed, int maxCapacity,
+    public Train(String trainId, String type, String stationId, List<String> route, double baseSpeed, int maxCapacity,
             String routeType) {
         this.trainId = trainId;
         this.type = type;
         this.currentStationId = stationId;
         this.route = route;
         this.position = null;
-        this.speed = speed;
+        this.baseSpeed = baseSpeed;
         this.maxCapacity = maxCapacity;
         this.routeType = routeType;
         this.routeIndex = -1;
@@ -33,6 +37,7 @@ public abstract class Train implements Comparable<Train> {
             }
         }
         this.forward = true;
+        this.loads = new ArrayList<>();
     }
 
     public String getTrainId() {
@@ -60,7 +65,7 @@ public abstract class Train implements Comparable<Train> {
     }
 
     public double getSpeed() {
-        return this.speed;
+        return this.baseSpeed;
     }
 
     public int getMaxCapacityKg() {
@@ -134,5 +139,42 @@ public abstract class Train implements Comparable<Train> {
 
     public int compareTo(Train other) {
         return this.trainId.compareTo(other.trainId);
+    }
+
+    public List<Load> getLoads() {
+        return loads;
+    }
+
+    public void addLoad(Load load) {
+        loads.add(load);
+    }
+
+    public void removeLoad(Load load) {
+        loads.remove(load);
+    }
+
+    public int getCurrentLoadWeight() {
+        int totalWeight = 0;
+        for (Load load : loads) {
+            totalWeight += load.getWeight();
+        }
+        return totalWeight;
+    }
+
+    public boolean hasCapacity(Load load) {
+        return (getCurrentLoadWeight() + load.getWeight()) <= maxCapacity;
+    }
+
+    public abstract boolean canCarryPassengers();
+
+    public abstract boolean canCarryCargo();
+
+    public boolean isStationInRoute(String stationId) {
+        for (String station : route) {
+            if (station.equals(stationId)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
