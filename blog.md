@@ -30,23 +30,23 @@ This shows high cohesion - the controller handles logic like validation, while i
 Initial Class Structure
 text
 Station (abstract)
-    PassengerStation (max 2 trains)
-    CargoStation (max 4 trains)
-    CentralStation (max 8 trains)
-    DepotStation (max 8 trains)
+ - PassengerStation (max 2 trains)
+ - CargoStation (max 4 trains)
+ - CentralStation (max 8 trains)
+ - DepotStation (max 8 trains)
 
 Train (abstract)
-    PassengerTrain (linear only)
-    CargoTrain (linear only)
-    BulletTrain (cyclical allowed)
+ - PassengerTrain (linear only)
+ - CargoTrain (linear only)
+ - BulletTrain (cyclical allowed)
 
 Load (abstract)
-    Passenger (fixed 70kg)
-    Cargo (variable weight)
-    PerishableCargo (extends Cargo, with expiry)
+ - Passenger (fixed 70kg)
+ - Cargo (variable weight)
+ - PerishableCargo (extends Cargo, with expiry)
 
 Track (abstract)
-    NormalTrack (durability 10, unbreakable)
+ - NormalTrack (durability 10, unbreakable)
 
 This follows the Open/Closed Principle - open for extension (new train/station types), closed for modification (base classes remain stable).
 
@@ -107,11 +107,8 @@ Key Design Decision 6:
 Looking at my UML, I had to decide:
 
 Station - Train (composition): Trains at a station depend on that station's existence in the simulation context
-
 Train - Load (composition): Loads on a train are tightly bound to that train
-
 Station - Load (aggregation): Loads waiting at a station exist independently
-
 TrainsController - Station/Train/Track/Load (aggregation): All entities exist independently
 
 This distinction was important for understanding object lifecycles.
@@ -120,9 +117,7 @@ Refactoring for Cohesion
 After Task B, I reviewed my code for cohesion issues:
 
 Train class: High cohesion (all methods relate to train state/movement)
-
 Station class: High cohesion (all methods relate to station capacity/loads)
-
 TrainsController: Lower cohesion but unavoidable, follows spec minimally
 
 I couldn't fully refactor the controller without breaking the API, but I noted this as a design smell for future improvements.
@@ -158,13 +153,9 @@ Testing Strategy
 I wrote extensive black-box tests using the InfoResponse classes:
 
 Route validation edge cases
-
 Movement with full stations
-
 Load embarking/disembarking
-
 Perishable cargo expiration timing
-
 Cargo slowdown calculations
 
 This taught me to test boundary conditions (e.g., cargo with exactly 0 ticks left, trains at exact distance threshold).
