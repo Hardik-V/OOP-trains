@@ -18,6 +18,6 @@ public class CargoTrain extends Train {
     public double getSpeed() {
         int currentWeight = getCurrentLoadWeight();
         double slowdownPercentage = currentWeight * 0.01;
-        return this.baseSpeed * (1.0 - slowdownPercentage / 100.0);
+        return this.getBaseSpeed() * (1.0 - slowdownPercentage / 100.0);
     }
 }

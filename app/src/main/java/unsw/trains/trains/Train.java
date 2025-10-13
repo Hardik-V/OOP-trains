@@ -12,7 +12,7 @@ public abstract class Train implements Comparable<Train> {
     private String currentStationId;
     private List<String> route;
     private Position position;
-    protected double baseSpeed;
+    private double baseSpeed;
     private int maxCapacity;
     private String routeType;
     private int routeIndex;
@@ -62,6 +62,10 @@ public abstract class Train implements Comparable<Train> {
 
     public Position getPosition() {
         return position;
+    }
+
+    public double getBaseSpeed() {
+        return this.baseSpeed;
     }
 
     public double getSpeed() {
