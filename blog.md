@@ -30,23 +30,23 @@ This shows high cohesion - the controller handles logic like validation, while i
 Initial Class Structure
 text
 Station (abstract)
-├── PassengerStation (max 2 trains)
-├── CargoStation (max 4 trains)
-├── CentralStation (max 8 trains)
-└── DepotStation (max 8 trains)
+    PassengerStation (max 2 trains)
+    CargoStation (max 4 trains)
+    CentralStation (max 8 trains)
+    DepotStation (max 8 trains)
 
 Train (abstract)
-├── PassengerTrain (linear only)
-├── CargoTrain (linear only)
-└── BulletTrain (cyclical allowed)
+    PassengerTrain (linear only)
+    CargoTrain (linear only)
+    BulletTrain (cyclical allowed)
 
 Load (abstract)
-├── Passenger (fixed 70kg)
-├── Cargo (variable weight)
-└── PerishableCargo (extends Cargo, with expiry)
+    Passenger (fixed 70kg)
+    Cargo (variable weight)
+    PerishableCargo (extends Cargo, with expiry)
 
 Track (abstract)
-└── NormalTrack (durability 10, unbreakable)
+    NormalTrack (durability 10, unbreakable)
 
 This follows the Open/Closed Principle - open for extension (new train/station types), closed for modification (base classes remain stable).
 
