@@ -1,6 +1,7 @@
 package unsw.trains;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import unsw.exceptions.InvalidRouteException;
@@ -63,7 +64,7 @@ public class TrainsController {
         return true;
     }
 
-    private String getRouteType(List<String> route) {
+    public String getRouteType(List<String> route) {
         if (!hasAllConsecutiveTracks(route)) {
             return "invalid";
         } else if (isCyclicalRoute(route)) {
@@ -145,13 +146,13 @@ public class TrainsController {
         Train train = null;
         switch (type) {
         case "PassengerTrain":
-            train = new PassengerTrain(trainId, stationId, route);
+            train = new PassengerTrain(trainId, stationId, route, routeType);
             break;
         case "CargoTrain":
-            train = new CargoTrain(trainId, stationId, route);
+            train = new CargoTrain(trainId, stationId, route, routeType);
             break;
         case "BulletTrain":
-            train = new BulletTrain(trainId, stationId, route);
+            train = new BulletTrain(trainId, stationId, route, routeType);
             break;
         default:
             return;
@@ -160,7 +161,7 @@ public class TrainsController {
         if (station != null) {
             train.setPosition(station.getPosition());
         }
-
+        station.addTrain(train);
         trains.add(train);
     }
 
@@ -222,7 +223,28 @@ public class TrainsController {
     }
 
     public void simulate() {
-        // Todo: Task bi
+        Collections.sort(trains);
+        for (Train train : trains) {
+            Position destination = findStationById(train.getNextStationId()).getPosition();
+            Position currentPos = train.getPosition();
+            double speed = train.getSpeed();
+
+            if (currentPos.isInBound(destination, speed)) {
+                Station oldStation = findStationById(train.getStationId());
+                if (oldStation != null) {
+                    oldStation.removeTrain(train);
+                }
+                train.setPosition(destination);
+                train.moveToNextStation();
+
+                Station newStation = findStationById(train.getStationId());
+                if (newStation != null) {
+                    newStation.addTrain(train);
+                }
+            } else {
+                train.setPosition(currentPos.calculateNewPosition(destination, speed));
+            }
+        }
     }
 
     /**
