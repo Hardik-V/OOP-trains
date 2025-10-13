@@ -9,6 +9,7 @@ import unsw.response.models.*;
 import unsw.trains.loads.Cargo;
 import unsw.trains.loads.Load;
 import unsw.trains.loads.Passenger;
+import unsw.trains.loads.PerishableCargo;
 import unsw.trains.stations.CargoStation;
 import unsw.trains.stations.CentralStation;
 import unsw.trains.stations.DepotStation;
@@ -104,6 +105,35 @@ public class TrainsController {
             }
         }
         return null;
+    }
+
+    private boolean canReachDestinationInTime(Train train, String destinationStationId, int ticksAvailable) {
+        List<String> extendedRoute = train.getExtendedRoute();
+        int destIndex = -1;
+        for (int i = 1; i < extendedRoute.size(); i++) {
+            if (extendedRoute.get(i).equals(destinationStationId)) {
+                destIndex = i;
+                break;
+            }
+        }
+
+        if (destIndex == -1) {
+            return false;
+        }
+
+        double totalDistance = 0;
+        Position currentPos = train.getPosition();
+
+        for (int i = 1; i <= destIndex; i++) {
+            String nextStationId = extendedRoute.get(i);
+            Station nextStation = findStationById(nextStationId);
+            totalDistance += currentPos.distance(nextStation.getPosition());
+            currentPos = nextStation.getPosition();
+        }
+        double speed = train.getSpeed();
+        int ticksNeeded = (int) Math.ceil(totalDistance / speed);
+
+        return ticksNeeded <= ticksAvailable;
     }
 
     public void createStation(String stationId, String type, double x, double y) {
@@ -240,6 +270,23 @@ public class TrainsController {
     public void simulate() {
         Collections.sort(trains);
 
+        List<Load> expiredLoads = new ArrayList<>();
+        for (Load load : loads) {
+            load.decrementTick();
+            if (load.isExpired()) {
+                expiredLoads.add(load);
+            }
+        }
+        for (Load expiredLoad : expiredLoads) {
+            loads.remove(expiredLoad);
+            for (Train train : trains) {
+                train.removeLoad(expiredLoad);
+            }
+            for (Station station : stations) {
+                station.removeLoad(expiredLoad);
+            }
+        }
+
         for (Train train : trains) {
             String nextStationId = train.getNextStationId();
             Station nextStation = findStationById(nextStationId);
@@ -291,11 +338,21 @@ public class TrainsController {
                     boolean canCarry = false;
                     if (load.getType().equals("Passenger") && train.canCarryPassengers()) {
                         canCarry = true;
-                    } else if (load.getType().equals("Cargo") && train.canCarryCargo()) {
+                    } else if ((load.getType().equals("Cargo") || load.getType().equals("PerishableCargo"))
+                            && train.canCarryCargo()) {
                         canCarry = true;
                     }
 
-                    if (canCarry && train.hasCapacity(load) && train.isStationInRoute(load.getDestinationStationId())) {
+                    boolean willReachInTime = true;
+
+                    if (load instanceof PerishableCargo) {
+                        PerishableCargo perishable = (PerishableCargo) load;
+                        willReachInTime = canReachDestinationInTime(train, load.getDestinationStationId(),
+                                perishable.getTicksUntilExpiration());
+                    }
+
+                    if (canCarry && train.hasCapacity(load) && train.isStationInRoute(load.getDestinationStationId())
+                            && willReachInTime) {
                         train.addLoad(load);
                         station.removeLoad(load);
                     }
@@ -328,7 +385,9 @@ public class TrainsController {
 
     public void createPerishableCargo(String startStationId, String destStationId, String cargoId, int weight,
             int minsTillPerish) {
-        // Todo: Task biii
+        Load load = new PerishableCargo(cargoId, startStationId, destStationId, weight, minsTillPerish);
+        loads.add(load);
+        findStationById(startStationId).addLoad(load);
     }
 
     public void createTrack(String trackId, String fromStationId, String toStationId, boolean isBreakable) {

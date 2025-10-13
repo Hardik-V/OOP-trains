@@ -181,4 +181,41 @@ public abstract class Train implements Comparable<Train> {
         }
         return false;
     }
+
+    public List<String> getExtendedRoute() {
+        List<String> extended = new ArrayList<>();
+
+        if (isCyclicalRoute()) {
+            for (int i = 0; i < route.size(); i++) {
+                int index = (routeIndex + i) % route.size();
+                extended.add(route.get(index));
+            }
+            extended.add(route.get(routeIndex));
+        } else {
+            int index = routeIndex;
+            boolean tempForward = isMovingForward();
+            extended.add(route.get(index));
+            int maxStations = route.size() * 2;
+            for (int i = 0; i < maxStations; i++) {
+                if (tempForward) {
+                    if (index == route.size() - 1) {
+                        tempForward = false;
+                        index--;
+                    } else {
+                        index++;
+                    }
+                } else {
+                    if (index == 0) {
+                        tempForward = true;
+                        index++;
+                    } else {
+                        index--;
+                    }
+                }
+                extended.add(route.get(index));
+            }
+        }
+        return extended;
+    }
+
 }

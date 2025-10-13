@@ -38,4 +38,12 @@ public abstract class Load {
     public void setCurrentStationId(String stationId) {
         this.currentStationId = stationId;
     }
+
+    public boolean isExpired() {
+        return false;
+    }
+
+    public void decrementTick() {
+        return;
+    }
 }
