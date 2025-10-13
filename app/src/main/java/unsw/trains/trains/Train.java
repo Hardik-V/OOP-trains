@@ -97,6 +97,11 @@ public abstract class Train implements Comparable<Train> {
     }
 
     public String getNextStationId() {
+
+        if (route == null || route.size() < 2) {
+            return currentStationId;
+        }
+
         if (isCyclicalRoute()) {
             return route.get((routeIndex + 1) % route.size());
         } else {
@@ -184,7 +189,9 @@ public abstract class Train implements Comparable<Train> {
 
     public List<String> getExtendedRoute() {
         List<String> extended = new ArrayList<>();
-
+        if (route == null || route.isEmpty()) {
+            return extended;
+        }
         if (isCyclicalRoute()) {
             for (int i = 0; i < route.size(); i++) {
                 int index = (routeIndex + i) % route.size();

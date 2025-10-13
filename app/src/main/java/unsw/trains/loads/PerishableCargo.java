@@ -22,6 +22,6 @@ public class PerishableCargo extends Cargo {
     }
 
     public boolean isExpired() {
-        return ticksUntilExpiration <= 0;
+        return ticksUntilExpiration < 0;
     }
 }

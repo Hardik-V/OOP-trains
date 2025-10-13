@@ -121,19 +121,24 @@ public class TrainsController {
             return false;
         }
 
-        double totalDistance = 0;
         Position currentPos = train.getPosition();
+        double speed = train.getSpeed();
+        int totalTicks = 0;
 
         for (int i = 1; i <= destIndex; i++) {
             String nextStationId = extendedRoute.get(i);
             Station nextStation = findStationById(nextStationId);
-            totalDistance += currentPos.distance(nextStation.getPosition());
-            currentPos = nextStation.getPosition();
-        }
-        double speed = train.getSpeed();
-        int ticksNeeded = (int) Math.ceil(totalDistance / speed);
+            Position nextStationPos = nextStation.getPosition();
 
-        return ticksNeeded <= ticksAvailable;
+            double distance = currentPos.distance(nextStationPos);
+
+            int ticksToStation = (int) Math.ceil(distance / speed);
+
+            totalTicks += ticksToStation;
+            currentPos = nextStationPos;
+        }
+
+        return totalTicks <= ticksAvailable;
     }
 
     public void createStation(String stationId, String type, double x, double y) {
@@ -169,7 +174,7 @@ public class TrainsController {
     public void createTrain(String trainId, String type, String stationId, List<String> route)
             throws InvalidRouteException {
         Station station = findStationById(stationId);
-        if (station != null && station.isFull()) {
+        if (station == null || station.isFull()) {
             return;
         }
 
@@ -269,25 +274,47 @@ public class TrainsController {
 
     public void simulate() {
         Collections.sort(trains);
+        for (Station station : stations) {
+            List<Train> trainsAtStation = new ArrayList<>(station.getTrains());
+            Collections.sort(trainsAtStation);
 
-        List<Load> expiredLoads = new ArrayList<>();
-        for (Load load : loads) {
-            load.decrementTick();
-            if (load.isExpired()) {
-                expiredLoads.add(load);
-            }
-        }
-        for (Load expiredLoad : expiredLoads) {
-            loads.remove(expiredLoad);
-            for (Train train : trains) {
-                train.removeLoad(expiredLoad);
-            }
-            for (Station station : stations) {
-                station.removeLoad(expiredLoad);
+            for (Train train : trainsAtStation) {
+                if (train.getRoute() == null || train.getRoute().size() < 2) {
+                    continue;
+                }
+                List<Load> stationLoads = new ArrayList<>(station.getLoads());
+                stationLoads.sort((l1, l2) -> l1.getLoadId().compareTo(l2.getLoadId()));
+
+                for (Load load : stationLoads) {
+                    boolean canCarry = false;
+                    if (load.getType().equals("Passenger") && train.canCarryPassengers()) {
+                        canCarry = true;
+                    } else if ((load.getType().equals("Cargo") || load.getType().equals("PerishableCargo"))
+                            && train.canCarryCargo()) {
+                        canCarry = true;
+                    }
+
+                    boolean willReachInTime = true;
+
+                    if (load instanceof PerishableCargo) {
+                        PerishableCargo perishable = (PerishableCargo) load;
+                        willReachInTime = canReachDestinationInTime(train, load.getDestinationStationId(),
+                                perishable.getTicksUntilExpiration());
+                    }
+
+                    if (canCarry && train.hasCapacity(load) && train.isStationInRoute(load.getDestinationStationId())
+                            && willReachInTime) {
+                        train.addLoad(load);
+                        station.removeLoad(load);
+                    }
+                }
             }
         }
 
         for (Train train : trains) {
+            if (train.getRoute() == null || train.getRoute().size() < 2) {
+                continue;
+            }
             String nextStationId = train.getNextStationId();
             Station nextStation = findStationById(nextStationId);
             Position destination = nextStation.getPosition();
@@ -326,37 +353,21 @@ public class TrainsController {
             }
         }
 
-        for (Station station : stations) {
-            List<Train> trainsAtStation = new ArrayList<>(station.getTrains());
-            Collections.sort(trainsAtStation);
+        List<Load> expiredLoads = new ArrayList<>();
+        for (Load load : loads) {
+            load.decrementTick();
+            if (load.isExpired()) {
+                expiredLoads.add(load);
+            }
+        }
 
-            for (Train train : trainsAtStation) {
-                List<Load> stationLoads = new ArrayList<>(station.getLoads());
-                stationLoads.sort((l1, l2) -> l1.getLoadId().compareTo(l2.getLoadId()));
-
-                for (Load load : stationLoads) {
-                    boolean canCarry = false;
-                    if (load.getType().equals("Passenger") && train.canCarryPassengers()) {
-                        canCarry = true;
-                    } else if ((load.getType().equals("Cargo") || load.getType().equals("PerishableCargo"))
-                            && train.canCarryCargo()) {
-                        canCarry = true;
-                    }
-
-                    boolean willReachInTime = true;
-
-                    if (load instanceof PerishableCargo) {
-                        PerishableCargo perishable = (PerishableCargo) load;
-                        willReachInTime = canReachDestinationInTime(train, load.getDestinationStationId(),
-                                perishable.getTicksUntilExpiration());
-                    }
-
-                    if (canCarry && train.hasCapacity(load) && train.isStationInRoute(load.getDestinationStationId())
-                            && willReachInTime) {
-                        train.addLoad(load);
-                        station.removeLoad(load);
-                    }
-                }
+        for (Load expiredLoad : expiredLoads) {
+            loads.remove(expiredLoad);
+            for (Train train : trains) {
+                train.removeLoad(expiredLoad);
+            }
+            for (Station station : stations) {
+                station.removeLoad(expiredLoad);
             }
         }
     }
