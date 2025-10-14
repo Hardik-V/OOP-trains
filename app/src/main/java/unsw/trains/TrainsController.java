@@ -15,6 +15,7 @@ import unsw.trains.stations.CentralStation;
 import unsw.trains.stations.DepotStation;
 import unsw.trains.stations.PassengerStation;
 import unsw.trains.stations.Station;
+import unsw.trains.tracks.BreakableTrack;
 import unsw.trains.tracks.NormalTrack;
 import unsw.trains.tracks.Track;
 import unsw.trains.trains.Train;
@@ -166,7 +167,6 @@ public class TrainsController {
 
     public void createTrack(String trackId, String fromStationId, String toStationId) {
         Track track = new NormalTrack(trackId, fromStationId, toStationId);
-        // Todo: add support for other tracks
         tracks.add(track);
 
     }
@@ -266,8 +266,8 @@ public class TrainsController {
         Track track = findTrackById(trackId);
         String fromStationId = track.getFromStationId();
         String toStationId = track.getToStationId();
-        TrackType type = TrackType.NORMAL;
-        int durability = 10;
+        TrackType type = track.getTrackType();
+        int durability = track.getDurability();
 
         return new TrackInfoResponse(trackId, fromStationId, toStationId, type, durability);
     }
@@ -402,7 +402,13 @@ public class TrainsController {
     }
 
     public void createTrack(String trackId, String fromStationId, String toStationId, boolean isBreakable) {
-        // Todo: Task ci
+        Track track;
+        if (isBreakable) {
+            track = new BreakableTrack(trackId, fromStationId, toStationId);
+        } else {
+            track = new NormalTrack(trackId, fromStationId, toStationId);
+        }
+        tracks.add(track);
     }
 
     public void createPassenger(String startStationId, String destStationId, String passengerId, boolean isMechanic) {

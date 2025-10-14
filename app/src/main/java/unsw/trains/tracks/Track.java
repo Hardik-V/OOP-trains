@@ -1,5 +1,7 @@
 package unsw.trains.tracks;
 
+import unsw.utils.TrackType;
+
 public abstract class Track {
     private String trackId;
     private String fromStationId;
@@ -28,4 +30,12 @@ public abstract class Track {
     public int getDurability() {
         return this.durability;
     }
+
+    public void setDurability(int durability) {
+        this.durability = durability;
+    }
+
+    public abstract TrackType getTrackType();
+
+    public abstract boolean isUsable();
 }
