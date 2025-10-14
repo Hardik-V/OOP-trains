@@ -10,8 +10,10 @@ import unsw.exceptions.InvalidRouteException;
 import unsw.response.models.LoadInfoResponse;
 import unsw.response.models.TrainInfoResponse;
 import unsw.response.models.StationInfoResponse;
+import unsw.response.models.TrackInfoResponse;
 import unsw.trains.TrainsController;
 import unsw.utils.Position;
+import unsw.utils.TrackType;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -503,4 +505,141 @@ public class MyTests {
         double distanceMoved = posBefore.distance(posAfter);
         assertEquals(1.5, distanceMoved, 0.01);
     }
+
+    // Test damage calculation with heavy cargo
+    @Test
+    public void testTrackDamageWithHeavyLoad() {
+        TrainsController controller = new TrainsController();
+        controller.createStation("s1", "CargoStation", 0, 0);
+        controller.createStation("s2", "CargoStation", 2, 0);
+        controller.createTrack("t1", "s1", "s2", true);
+
+        controller.createCargo("s1", "s2", "c1", 2500);
+
+        assertDoesNotThrow(() -> {
+            controller.createTrain("train1", "CargoTrain", "s1", List.of("s1", "s2"));
+        });
+
+        controller.simulate();
+
+        TrackInfoResponse trackInfo = controller.getTrackInfo("t1");
+        assertEquals(6, trackInfo.getDurability()); // 10 - 4 = 6
+        assertEquals(TrackType.UNBROKEN, trackInfo.getType());
+    }
+
+    // Test track breaking at zero durability
+    @Test
+    public void testTrackBreaksAtZeroDurability() {
+        TrainsController controller = new TrainsController();
+        controller.createStation("s1", "CargoStation", 0, 0);
+        controller.createStation("s2", "CargoStation", 1, 0);
+        controller.createStation("s3", "CargoStation", 2, 0);
+        controller.createTrack("t1", "s1", "s2", true);
+        controller.createTrack("t2", "s2", "s3", false);
+
+        controller.createCargo("s1", "s2", "c1", 5000);
+        controller.createCargo("s1", "s2", "c2", 5000);
+
+        assertDoesNotThrow(() -> {
+            controller.createTrain("train1", "CargoTrain", "s1", List.of("s1", "s2", "s3"));
+            controller.createTrain("train2", "CargoTrain", "s1", List.of("s1", "s2", "s3"));
+        });
+
+        controller.simulate();
+
+        assertEquals(0, controller.getTrackInfo("t1").getDurability());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+    }
+
+    // Test broken track auto-repairs
+    @Test
+    public void testBrokenTrackAutoRepairs() {
+        TrainsController controller = new TrainsController();
+        controller.createStation("s1", "CargoStation", 0, 0);
+        controller.createStation("s2", "CargoStation", 1, 0);
+        controller.createTrack("t1", "s1", "s2", true);
+
+        controller.createCargo("s1", "s2", "c1", 5000);
+        controller.createCargo("s1", "s2", "c2", 5000);
+
+        assertDoesNotThrow(() -> {
+            controller.createTrain("train1", "CargoTrain", "s1", List.of("s1", "s2"));
+            controller.createTrain("train2", "CargoTrain", "s1", List.of("s1", "s2"));
+        });
+
+        controller.simulate();
+        assertEquals(0, controller.getTrackInfo("t1").getDurability());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+
+        // Auto-repair
+        controller.simulate();
+        assertEquals(1, controller.getTrackInfo("t1").getDurability());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+
+        controller.simulate();
+        assertEquals(2, controller.getTrackInfo("t1").getDurability());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+    }
+
+    // Test track becomes UNBROKEN at 10 durability
+    @Test
+    public void testTrackBecomesUnbrokenAt10Durability() {
+        TrainsController controller = new TrainsController();
+        controller.createStation("s1", "CargoStation", 0, 0);
+        controller.createStation("s2", "CargoStation", 1, 0);
+        controller.createStation("s3", "CargoStation", 2, 0);
+        controller.createTrack("t1", "s1", "s2", true);
+        controller.createTrack("t2", "s2", "s3", false);
+
+        controller.createCargo("s1", "s2", "c1", 5000);
+        controller.createCargo("s1", "s2", "c2", 5000);
+
+        assertDoesNotThrow(() -> {
+            controller.createTrain("train1", "CargoTrain", "s1", List.of("s1", "s2", "s3"));
+            controller.createTrain("train2", "CargoTrain", "s1", List.of("s1", "s2", "s3"));
+        });
+
+        controller.simulate();
+        assertEquals(0, controller.getTrackInfo("t1").getDurability());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+
+        // Repair to 10
+        for (int i = 0; i < 10; i++) {
+            controller.simulate();
+        }
+
+        TrackInfoResponse trackInfo = controller.getTrackInfo("t1");
+        assertEquals(10, trackInfo.getDurability());
+        assertEquals(TrackType.UNBROKEN, trackInfo.getType());
+    }
+
+    // Test train cannot move on broken track
+    @Test
+    public void testTrainOnBrokenTrackCannotMove() {
+        TrainsController controller = new TrainsController();
+        controller.createStation("s1", "CargoStation", 0, 0);
+        controller.createStation("s2", "CargoStation", 1, 0);
+        controller.createTrack("t1", "s1", "s2", true);
+
+        controller.createCargo("s1", "s2", "c1", 5000);
+        controller.createCargo("s1", "s2", "c2", 5000);
+
+        assertDoesNotThrow(() -> {
+            controller.createTrain("train1", "CargoTrain", "s1", List.of("s1", "s2"));
+            controller.createTrain("train2", "CargoTrain", "s1", List.of("s1", "s2"));
+        });
+
+        controller.simulate();
+        assertEquals("s2", controller.getTrainInfo("train1").getLocation());
+        assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
+
+        Position train1PosAtS2 = controller.getTrainInfo("train1").getPosition();
+
+        // Try to move back - blocked!
+        controller.simulate();
+        TrainInfoResponse train1Info = controller.getTrainInfo("train1");
+        assertEquals("s2", train1Info.getLocation());
+        assertEquals(train1PosAtS2, train1Info.getPosition());
+    }
+
 }

@@ -165,7 +165,7 @@ I'm satisfied with my implementation of Tasks A and B, and confident the archite
 Blog Post 3 - Week 5:
 Date: Week 5, Tuesday
 
-TODO: To be done tomorrow
+Tried to do part C. Got upto creating the class and implementing creating a breakable track and changing the simualation to take into account auto repairing, not going over broken tracks and updating track type.
 
 Overall Reflection
 What Went Well:

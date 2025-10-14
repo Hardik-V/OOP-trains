@@ -142,6 +142,17 @@ public class TrainsController {
         return totalTicks <= ticksAvailable;
     }
 
+    private Track findTrackBetween(String station1, String station2) {
+        for (Track track : tracks) {
+            String from = track.getFromStationId();
+            String to = track.getToStationId();
+            if ((from.equals(station1) && to.equals(station2)) || (from.equals(station2) && to.equals(station1))) {
+                return track;
+            }
+        }
+        return null;
+    }
+
     public void createStation(String stationId, String type, double x, double y) {
         Station station = null;
 
@@ -231,7 +242,12 @@ public class TrainsController {
 
     public TrainInfoResponse getTrainInfo(String trainId) {
         Train train = findTrainById(trainId);
-        String location = train.getStationId();
+        String location;
+        if (train.getCurrentTrackId() != null) {
+            location = train.getCurrentTrackId();
+        } else {
+            location = train.getStationId();
+        }
         String type = train.getType();
         Position position = train.getPosition();
 
@@ -273,6 +289,8 @@ public class TrainsController {
     }
 
     public void simulate() {
+
+        // Embark load 
         Collections.sort(trains);
         for (Station station : stations) {
             List<Train> trainsAtStation = new ArrayList<>(station.getTrains());
@@ -311,12 +329,19 @@ public class TrainsController {
             }
         }
 
+        // move train
         for (Train train : trains) {
             if (train.getRoute() == null || train.getRoute().size() < 2) {
                 continue;
             }
             String nextStationId = train.getNextStationId();
             Station nextStation = findStationById(nextStationId);
+            Track trackToNext = findTrackBetween(train.getStationId(), nextStationId);
+            if (trackToNext != null && !trackToNext.isUsable()) {
+                train.setPreviousStationId(train.getStationId());
+                continue;
+            }
+
             Position destination = nextStation.getPosition();
             Position currentPos = train.getPosition();
             double speed = train.getSpeed();
@@ -333,13 +358,35 @@ public class TrainsController {
 
                 train.setPosition(destination);
                 train.moveToNextStation();
+                train.setCurrentTrackId(null);
                 nextStation.addTrain(train);
 
             } else {
                 train.setPosition(currentPos.calculateNewPosition(destination, speed));
+                train.setCurrentTrackId(trackToNext.getTrackId());
             }
         }
 
+        // damage tracks
+        for (Train train : trains) {
+            String previousStationId = train.getPreviousStationId();
+            String currentStationId = train.getStationId();
+
+            if (previousStationId != null && !previousStationId.equals(currentStationId)) {
+                Track usedTrack = findTrackBetween(previousStationId, currentStationId);
+
+                if (usedTrack instanceof BreakableTrack) {
+                    BreakableTrack breakableTrack = (BreakableTrack) usedTrack;
+
+                    int totalWeight = train.getCurrentLoadWeight();
+                    int damage = 1 + (int) Math.ceil(totalWeight / 1000.0);
+
+                    breakableTrack.decreaseDurability(damage);
+                }
+            }
+        }
+
+        // disembark load
         for (Train train : trains) {
             List<Load> loadsToRemove = new ArrayList<>();
             for (Load load : train.getLoads()) {
@@ -353,6 +400,27 @@ public class TrainsController {
             }
         }
 
+        // repair tracks
+        for (Track track : tracks) {
+            if (track instanceof BreakableTrack) {
+                BreakableTrack breakableTrack = (BreakableTrack) track;
+
+                if (breakableTrack.isBroken()) {
+                    breakableTrack.repair(1);
+                    breakableTrack.updateTrackType(); // ← Check if it reached 10!
+                }
+            }
+        }
+
+        // update tracktype (for tracks that were damaged)
+        for (Track track : tracks) {
+            if (track instanceof BreakableTrack) {
+                BreakableTrack breakableTrack = (BreakableTrack) track;
+                breakableTrack.updateTrackType();
+            }
+        }
+
+        // get rid of perishable cargo
         List<Load> expiredLoads = new ArrayList<>();
         for (Load load : loads) {
             load.decrementTick();

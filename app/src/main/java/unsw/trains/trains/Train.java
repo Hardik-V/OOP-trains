@@ -18,6 +18,8 @@ public abstract class Train implements Comparable<Train> {
     private int routeIndex;
     private boolean forward = true;
     private ArrayList<Load> loads;
+    private String previousStationId;
+    private String currentTrackId;
 
     public Train(String trainId, String type, String stationId, List<String> route, double baseSpeed, int maxCapacity,
             String routeType) {
@@ -38,6 +40,8 @@ public abstract class Train implements Comparable<Train> {
         }
         this.forward = true;
         this.loads = new ArrayList<>();
+        this.previousStationId = stationId;
+        this.currentTrackId = null;
     }
 
     public String getTrainId() {
@@ -120,6 +124,8 @@ public abstract class Train implements Comparable<Train> {
     }
 
     public void moveToNextStation() {
+
+        previousStationId = currentStationId;
         if (isCyclicalRoute()) {
             routeIndex = (routeIndex + 1) % route.size();
         } else {
@@ -225,4 +231,19 @@ public abstract class Train implements Comparable<Train> {
         return extended;
     }
 
+    public String getPreviousStationId() {
+        return previousStationId;
+    }
+
+    public void setPreviousStationId(String stationId) {
+        this.previousStationId = stationId;
+    }
+
+    public String getCurrentTrackId() {
+        return currentTrackId;
+    }
+
+    public void setCurrentTrackId(String trackId) {
+        this.currentTrackId = trackId;
+    }
 }
