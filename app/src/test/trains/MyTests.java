@@ -571,7 +571,6 @@ public class MyTests {
         assertEquals(0, controller.getTrackInfo("t1").getDurability());
         assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
 
-        // Auto-repair
         controller.simulate();
         assertEquals(1, controller.getTrackInfo("t1").getDurability());
         assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
@@ -603,7 +602,6 @@ public class MyTests {
         assertEquals(0, controller.getTrackInfo("t1").getDurability());
         assertEquals(TrackType.BROKEN, controller.getTrackInfo("t1").getType());
 
-        // Repair to 10
         for (int i = 0; i < 10; i++) {
             controller.simulate();
         }
@@ -635,7 +633,6 @@ public class MyTests {
 
         Position train1PosAtS2 = controller.getTrainInfo("train1").getPosition();
 
-        // Try to move back - blocked!
         controller.simulate();
         TrainInfoResponse train1Info = controller.getTrainInfo("train1");
         assertEquals("s2", train1Info.getLocation());

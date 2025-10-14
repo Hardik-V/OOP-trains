@@ -165,7 +165,25 @@ I'm satisfied with my implementation of Tasks A and B, and confident the archite
 Blog Post 3 - Week 5:
 Date: Week 5, Tuesday
 
-Tried to do part C. Got upto creating the class and implementing creating a breakable track and changing the simualation to take into account auto repairing, not going over broken tracks and updating track type.
+What I Did
+Implemented track durability mechanics where trains damage tracks based on cargo weight using the formula 1 + ceil(weight/1000). Tracks break at 0 durability and auto-repair at +1 per tick.
+
+Key Challenges
+Simulation Stage Ordering: The biggest issue was getting the correct order of operations. Final order: Embark → Move → Damage → Disembark → Repair → Update Track Type → Deteriorate. Damage must happen BEFORE disembark, otherwise trains have zero cargo weight!
+
+Phantom Damage Bug: Trains stuck on broken tracks kept damaging them because previousStationId wasn't being reset. Fixed by setting previousStationId = currentStationId when movement is blocked.
+
+Train Location Tracking: Had to add currentTrackId field to track when trains are between stations vs. at stations, as getTrainInfo() needs to return track ID during transit.
+
+Test Data Issues: Many tests failed because heavy cargo (5000kg+) caused too much slowdown. Had to use 1-2km distances and multiple lighter trains instead of single heavy trains.
+
+Testing
+Created 5 essential tests covering damage calculation, track breaking, auto-repair, state transitions (BROKEN ↔ UNBROKEN), and movement blocking.
+
+Time Spent
+~4 hours debugging stage ordering and fixing the phantom damage issue.
+
+Getting assignment ready for submission not attempting any further tasks.
 
 Overall Reflection
 What Went Well:
