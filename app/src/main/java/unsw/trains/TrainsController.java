@@ -428,7 +428,6 @@ public class TrainsController {
                 expiredLoads.add(load);
             }
         }
-
         for (Load expiredLoad : expiredLoads) {
             loads.remove(expiredLoad);
             for (Train train : trains) {
