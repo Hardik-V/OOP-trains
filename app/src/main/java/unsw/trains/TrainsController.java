@@ -290,7 +290,7 @@ public class TrainsController {
 
     public void simulate() {
 
-        // Embark load 
+        // Embark load
         Collections.sort(trains);
         for (Station station : stations) {
             List<Train> trainsAtStation = new ArrayList<>(station.getTrains());
