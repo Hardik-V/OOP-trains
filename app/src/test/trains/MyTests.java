@@ -523,7 +523,7 @@ public class MyTests {
         controller.simulate();
 
         TrackInfoResponse trackInfo = controller.getTrackInfo("t1");
-        assertEquals(6, trackInfo.getDurability()); // 10 - 4 = 6
+        assertEquals(6, trackInfo.getDurability());
         assertEquals(TrackType.UNBROKEN, trackInfo.getType());
     }
 
