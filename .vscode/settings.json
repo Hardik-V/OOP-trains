@@ -9,5 +9,6 @@
   "editor.tabSize": 4,
   "editor.detectIndentation": false,
   "editor.glyphMargin": true,
-  "workbench.editor.showIcons": true
+"workbench.editor.showIcons": true,
+"java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx4G -Xms100m -Xlog:disable"
 }
