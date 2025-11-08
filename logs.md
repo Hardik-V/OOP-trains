@@ -5,7 +5,7 @@ Yes
 Yes
 #### Test D-0 "DryRun Compilation": PASS
 ```
-SUCCESS: Executed 0 tests in 586ms
+SUCCESS: Executed 0 tests in 405ms
 
 SUCCESS
 ```
@@ -15,7 +15,7 @@ automarking.dryrun.TaskAExampleTests
 
   Test testCreateStations() PASSED
 
-SUCCESS: Executed 1 tests in 683ms
+SUCCESS: Executed 1 tests in 324ms
 
 SUCCESS
 ```
@@ -25,7 +25,7 @@ automarking.dryrun.TaskAExampleTests
 
   Test testCreateTracks() PASSED
 
-SUCCESS: Executed 1 tests in 613ms
+SUCCESS: Executed 1 tests in 359ms
 
 SUCCESS
 ```
@@ -35,7 +35,7 @@ automarking.dryrun.TaskAExampleTests
 
   Test testCreateTrains() PASSED
 
-SUCCESS: Executed 1 tests in 767ms
+SUCCESS: Executed 1 tests in 349ms
 
 SUCCESS
 ```
@@ -45,7 +45,7 @@ automarking.dryrun.TaskAExampleTests
 
   Test testMultipleControllers() PASSED
 
-SUCCESS: Executed 1 tests in 750ms
+SUCCESS: Executed 1 tests in 358ms
 
 SUCCESS
 ```
@@ -55,7 +55,7 @@ automarking.dryrun.TaskBExampleTests
 
   Test testSimpleMovement() PASSED
 
-SUCCESS: Executed 1 tests in 839ms
+SUCCESS: Executed 1 tests in 446ms
 
 SUCCESS
 ```
@@ -65,7 +65,7 @@ automarking.dryrun.TaskBExampleTests
 
   Test testCreateDifferentPassengersAndCargo() PASSED
 
-SUCCESS: Executed 1 tests in 636ms
+SUCCESS: Executed 1 tests in 476ms
 
 SUCCESS
 ```
@@ -75,7 +75,7 @@ automarking.dryrun.TaskBExampleTests
 
   Test testTrainPicksUpPassenger() PASSED
 
-SUCCESS: Executed 1 tests in 581ms
+SUCCESS: Executed 1 tests in 370ms
 
 SUCCESS
 ```
@@ -85,7 +85,7 @@ automarking.dryrunModified.TaskAExampleTests
 
   Test testCreateStations() PASSED
 
-SUCCESS: Executed 1 tests in 642ms
+SUCCESS: Executed 1 tests in 333ms
 
 SUCCESS
 ```
@@ -95,7 +95,7 @@ automarking.dryrunModified.TaskAExampleTests
 
   Test testCreateTracks() PASSED
 
-SUCCESS: Executed 1 tests in 689ms
+SUCCESS: Executed 1 tests in 479ms
 
 SUCCESS
 ```
@@ -105,7 +105,7 @@ automarking.dryrunModified.TaskAExampleTests
 
   Test testCreateTrains() PASSED
 
-SUCCESS: Executed 1 tests in 601ms
+SUCCESS: Executed 1 tests in 399ms
 
 SUCCESS
 ```
@@ -115,7 +115,7 @@ automarking.dryrunModified.TaskAExampleTests
 
   Test testMultipleControllers() PASSED
 
-SUCCESS: Executed 1 tests in 587ms
+SUCCESS: Executed 1 tests in 296ms
 
 SUCCESS
 ```
@@ -125,7 +125,7 @@ automarking.dryrunModified.TaskBExampleTests
 
   Test testSimpleMovement() PASSED
 
-SUCCESS: Executed 1 tests in 569ms
+SUCCESS: Executed 1 tests in 328ms
 
 SUCCESS
 ```
@@ -135,7 +135,7 @@ automarking.dryrunModified.TaskBExampleTests
 
   Test testCreateDifferentPassengersAndCargo() PASSED
 
-SUCCESS: Executed 1 tests in 567ms
+SUCCESS: Executed 1 tests in 450ms
 
 SUCCESS
 ```
@@ -145,7 +145,7 @@ automarking.dryrunModified.TaskBExampleTests
 
   Test testTrainPicksUpPassenger() PASSED
 
-SUCCESS: Executed 1 tests in 567ms
+SUCCESS: Executed 1 tests in 326ms
 
 SUCCESS
 ```
@@ -155,7 +155,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test create train on linear route PASSED
 
-SUCCESS: Executed 1 tests in 569ms
+SUCCESS: Executed 1 tests in 436ms
 
 SUCCESS
 ```
@@ -165,7 +165,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test create train on cyclical routes PASSED
 
-SUCCESS: Executed 1 tests in 575ms
+SUCCESS: Executed 1 tests in 564ms
 
 SUCCESS
 ```
@@ -175,7 +175,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test create train on more complex cyclical routes PASSED
 
-SUCCESS: Executed 1 tests in 565ms
+SUCCESS: Executed 1 tests in 612ms
 
 SUCCESS
 ```
@@ -185,7 +185,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test create train on more complex linear routes PASSED
 
-SUCCESS: Executed 1 tests in 574ms
+SUCCESS: Executed 1 tests in 480ms
 
 SUCCESS
 ```
@@ -195,7 +195,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test listStationIds PASSED
 
-SUCCESS: Executed 1 tests in 584ms
+SUCCESS: Executed 1 tests in 445ms
 
 SUCCESS
 ```
@@ -205,7 +205,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test listTrackIds PASSED
 
-SUCCESS: Executed 1 tests in 582ms
+SUCCESS: Executed 1 tests in 400ms
 
 SUCCESS
 ```
@@ -215,7 +215,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test listTrainIDs PASSED
 
-SUCCESS: Executed 1 tests in 591ms
+SUCCESS: Executed 1 tests in 395ms
 
 SUCCESS
 ```
@@ -225,7 +225,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test tracks function bidirectionally for linear tracks PASSED
 
-SUCCESS: Executed 1 tests in 596ms
+SUCCESS: Executed 1 tests in 384ms
 
 SUCCESS
 ```
@@ -235,7 +235,7 @@ automarking.taskA.BasicCreationTest
 
   Test Test tracks function bidirectionally for cyclical routes PASSED
 
-SUCCESS: Executed 1 tests in 606ms
+SUCCESS: Executed 1 tests in 449ms
 
 SUCCESS
 ```
@@ -245,7 +245,7 @@ automarking.taskB.LoadsTests
 
   Test Test passenger creation at passenger stations PASSED
 
-SUCCESS: Executed 1 tests in 581ms
+SUCCESS: Executed 1 tests in 454ms
 
 SUCCESS
 ```
@@ -255,7 +255,7 @@ automarking.taskB.LoadsTests
 
   Test Test cargo creation at cargo stations PASSED
 
-SUCCESS: Executed 1 tests in 593ms
+SUCCESS: Executed 1 tests in 449ms
 
 SUCCESS
 ```
@@ -265,7 +265,7 @@ automarking.taskB.LoadsTests
 
   Test Test cargo and passenger creation at central stations PASSED
 
-SUCCESS: Executed 1 tests in 569ms
+SUCCESS: Executed 1 tests in 455ms
 
 SUCCESS
 ```
@@ -275,7 +275,7 @@ automarking.taskB.LoadsTests
 
   Test Test load taken to destination on linear route PASSED
 
-SUCCESS: Executed 1 tests in 575ms
+SUCCESS: Executed 1 tests in 407ms
 
 SUCCESS
 ```
@@ -285,7 +285,7 @@ automarking.taskB.LoadsTests
 
   Test Test loads taken to destination on cyclical route PASSED
 
-SUCCESS: Executed 1 tests in 712ms
+SUCCESS: Executed 1 tests in 397ms
 
 SUCCESS
 ```
@@ -295,7 +295,7 @@ automarking.taskB.LoadsTests
 
   Test Test only loads that will can be delivered will be picked up on linear route PASSED
 
-SUCCESS: Executed 1 tests in 581ms
+SUCCESS: Executed 1 tests in 422ms
 
 SUCCESS
 ```
@@ -305,7 +305,7 @@ automarking.taskB.LoadsTests
 
   Test Test only loads that will can be delivered will be picked up on cyclical route PASSED
 
-SUCCESS: Executed 1 tests in 559ms
+SUCCESS: Executed 1 tests in 379ms
 
 SUCCESS
 ```
@@ -315,7 +315,7 @@ automarking.taskB.LoadsTests
 
   Test Test PassengerTrain only picks up passengers PASSED
 
-SUCCESS: Executed 1 tests in 601ms
+SUCCESS: Executed 1 tests in 350ms
 
 SUCCESS
 ```
@@ -325,7 +325,7 @@ automarking.taskB.LoadsTests
 
   Test Test CargoTrain only picks up cargo PASSED
 
-SUCCESS: Executed 1 tests in 580ms
+SUCCESS: Executed 1 tests in 334ms
 
 SUCCESS
 ```
@@ -335,7 +335,7 @@ automarking.taskB.LoadsTests
 
   Test Test CargoTrain only picks up cargo PASSED
 
-SUCCESS: Executed 1 tests in 571ms
+SUCCESS: Executed 1 tests in 350ms
 
 SUCCESS
 ```
@@ -345,7 +345,7 @@ automarking.taskB.LoadsTests
 
   Test Test load capacity of passenger trains PASSED
 
-SUCCESS: Executed 1 tests in 572ms
+SUCCESS: Executed 1 tests in 346ms
 
 SUCCESS
 ```
@@ -355,7 +355,7 @@ automarking.taskB.LoadsTests
 
   Test Test load capacity of cargo trains PASSED
 
-SUCCESS: Executed 1 tests in 592ms
+SUCCESS: Executed 1 tests in 394ms
 
 SUCCESS
 ```
@@ -365,7 +365,7 @@ automarking.taskB.LoadsTests
 
   Test Test load capacity of bullet trains PASSED
 
-SUCCESS: Executed 1 tests in 598ms
+SUCCESS: Executed 1 tests in 369ms
 
 SUCCESS
 ```
@@ -375,7 +375,7 @@ automarking.taskB.LoadsTests
 
   Test Test slowing down of cargo train with loads PASSED
 
-SUCCESS: Executed 1 tests in 589ms
+SUCCESS: Executed 1 tests in 353ms
 
 SUCCESS
 ```
@@ -385,7 +385,7 @@ automarking.taskB.LoadsTests
 
   Test Test slowing down of bullet train with loads PASSED
 
-SUCCESS: Executed 1 tests in 592ms
+SUCCESS: Executed 1 tests in 422ms
 
 SUCCESS
 ```
@@ -395,7 +395,7 @@ automarking.taskB.LoadsTests
 
   Test Test priority of loading PASSED
 
-SUCCESS: Executed 1 tests in 592ms
+SUCCESS: Executed 1 tests in 441ms
 
 SUCCESS
 ```
@@ -405,7 +405,7 @@ automarking.taskB.MovementTests
 
   Test Test passenger train movement on a simple linear route with two stations PASSED
 
-SUCCESS: Executed 1 tests in 574ms
+SUCCESS: Executed 1 tests in 414ms
 
 SUCCESS
 ```
@@ -415,7 +415,7 @@ automarking.taskB.MovementTests
 
   Test Test cargo train movement on a simple linear route with two stations PASSED
 
-SUCCESS: Executed 1 tests in 603ms
+SUCCESS: Executed 1 tests in 384ms
 
 SUCCESS
 ```
@@ -425,7 +425,7 @@ automarking.taskB.MovementTests
 
   Test Test bullet train movement on a simple linear route with two stations PASSED
 
-SUCCESS: Executed 1 tests in 595ms
+SUCCESS: Executed 1 tests in 444ms
 
 SUCCESS
 ```
@@ -435,7 +435,7 @@ automarking.taskB.MovementTests
 
   Test Test train docks at station from being inbound on a track prior PASSED
 
-SUCCESS: Executed 1 tests in 621ms
+SUCCESS: Executed 1 tests in 482ms
 
 SUCCESS
 ```
@@ -445,7 +445,7 @@ automarking.taskB.MovementTests
 
   Test Test train docks at station from being inbound on a station prior PASSED
 
-SUCCESS: Executed 1 tests in 566ms
+SUCCESS: Executed 1 tests in 474ms
 
 SUCCESS
 ```
@@ -455,7 +455,7 @@ automarking.taskB.MovementTests
 
   Test Test bullet train moving through a two cycles on a simple cyclical route with four stations PASSED
 
-SUCCESS: Executed 1 tests in 582ms
+SUCCESS: Executed 1 tests in 463ms
 
 SUCCESS
 ```
@@ -465,7 +465,7 @@ automarking.taskB.MovementTests
 
   Test Test passenger train move to end of route then reverse direction back to start PASSED
 
-SUCCESS: Executed 1 tests in 604ms
+SUCCESS: Executed 1 tests in 473ms
 
 SUCCESS
 ```
@@ -475,7 +475,7 @@ automarking.taskB.MovementTests
 
   Test Test correct movement of a train created mid way through a linear route PASSED
 
-SUCCESS: Executed 1 tests in 569ms
+SUCCESS: Executed 1 tests in 440ms
 
 SUCCESS
 ```
@@ -485,7 +485,7 @@ automarking.taskB.MovementTests
 
   Test Test correct movement of a train created mid way through a cyclical route PASSED
 
-SUCCESS: Executed 1 tests in 550ms
+SUCCESS: Executed 1 tests in 322ms
 
 SUCCESS
 ```
@@ -495,7 +495,7 @@ automarking.taskB.MovementTests
 
   Test Test linear movement with a range of differing distances between stations PASSED
 
-SUCCESS: Executed 1 tests in 561ms
+SUCCESS: Executed 1 tests in 305ms
 
 SUCCESS
 ```
@@ -505,7 +505,7 @@ automarking.taskB.MovementTests
 
   Test Test prioritisation with 4 inbound trains, trying to docking an empty station with 2 train capacity PASSED
 
-SUCCESS: Executed 1 tests in 577ms
+SUCCESS: Executed 1 tests in 327ms
 
 SUCCESS
 ```
@@ -519,7 +519,7 @@ automarking.taskB.MovementTests
       at app//automarking.taskB.MovementTests.lexicographicalTest2(MovementTests.java:466)
 
 
-FAILURE: Executed 1 tests in 572ms (1 failed)
+FAILURE: Executed 1 tests in 430ms (1 failed)
 
 FAILURE
 ```
@@ -529,7 +529,7 @@ automarking.taskB.MovementTests
 
   Test Test simple deadlock PASSED
 
-SUCCESS: Executed 1 tests in 575ms
+SUCCESS: Executed 1 tests in 359ms
 
 SUCCESS
 ```
@@ -539,7 +539,7 @@ automarking.taskB.MovementTests
 
   Test Test complex deadlock PASSED
 
-SUCCESS: Executed 1 tests in 539ms
+SUCCESS: Executed 1 tests in 364ms
 
 SUCCESS
 ```
@@ -549,7 +549,7 @@ automarking.taskB.PerishableLoadTest
 
   Test Test perishable cargo picked up in linear route PASSED
 
-SUCCESS: Executed 1 tests in 577ms
+SUCCESS: Executed 1 tests in 392ms
 
 SUCCESS
 ```
@@ -559,7 +559,7 @@ automarking.taskB.PerishableLoadTest
 
   Test Test perishable cargo picked up in cyclical route PASSED
 
-SUCCESS: Executed 1 tests in 572ms
+SUCCESS: Executed 1 tests in 378ms
 
 SUCCESS
 ```
@@ -573,7 +573,7 @@ automarking.taskB.PerishableLoadTest
       at app//automarking.taskB.PerishableLoadTest.testPerishableLoadNotPickedUp(PerishableLoadTest.java:137)
 
 
-FAILURE: Executed 1 tests in 570ms (1 failed)
+FAILURE: Executed 1 tests in 398ms (1 failed)
 
 FAILURE
 ```
@@ -587,7 +587,7 @@ automarking.taskB.PerishableLoadTest
       at app//automarking.taskB.PerishableLoadTest.testNotPickedUpInCyclicalRoute(PerishableLoadTest.java:182)
 
 
-FAILURE: Executed 1 tests in 567ms (1 failed)
+FAILURE: Executed 1 tests in 430ms (1 failed)
 
 FAILURE
 ```
@@ -597,7 +597,7 @@ automarking.taskB.PerishableLoadTest
 
   Test Test perishable cargo pickp accounts for cargo slow down PASSED
 
-SUCCESS: Executed 1 tests in 579ms
+SUCCESS: Executed 1 tests in 402ms
 
 SUCCESS
 ```
@@ -607,7 +607,7 @@ automarking.taskB.PerishableLoadTest
 
   Test Test perishable cargo pickp accounts for cargo slow down - 2 PASSED
 
-SUCCESS: Executed 1 tests in 553ms
+SUCCESS: Executed 1 tests in 399ms
 
 SUCCESS
 ```
@@ -617,7 +617,7 @@ automarking.taskB.PerishableLoadTest
 
   Test Test perishable cargo accounts for reversed linear routes PASSED
 
-SUCCESS: Executed 1 tests in 556ms
+SUCCESS: Executed 1 tests in 399ms
 
 SUCCESS
 ```
@@ -631,7 +631,7 @@ automarking.taskC.BreakingAndRepairing
       at app//automarking.taskC.BreakingAndRepairing.testSimpleBreakingOfTrackWithOneTrain(BreakingAndRepairing.java:42)
 
 
-FAILURE: Executed 1 tests in 624ms (1 failed)
+FAILURE: Executed 1 tests in 527ms (1 failed)
 
 FAILURE
 ```
@@ -645,7 +645,7 @@ automarking.taskC.BreakingAndRepairing
       at app//automarking.taskC.BreakingAndRepairing.simpleRepairingofTrack(BreakingAndRepairing.java:76)
 
 
-FAILURE: Executed 1 tests in 716ms (1 failed)
+FAILURE: Executed 1 tests in 540ms (1 failed)
 
 FAILURE
 ```
@@ -655,7 +655,7 @@ automarking.taskC.BreakingAndRepairing
 
   Test Test damage on track increases with load weights PASSED
 
-SUCCESS: Executed 1 tests in 587ms
+SUCCESS: Executed 1 tests in 469ms
 
 SUCCESS
 ```
@@ -665,7 +665,7 @@ automarking.taskC.BreakingAndRepairing
 
   Test Test damage on track increases with load weights across multiple stations PASSED
 
-SUCCESS: Executed 1 tests in 526ms
+SUCCESS: Executed 1 tests in 491ms
 
 SUCCESS
 ```
@@ -675,7 +675,7 @@ automarking.taskC.BreakingAndRepairing
 
   Test Test trains can't move onto broken tracks PASSED
 
-SUCCESS: Executed 1 tests in 541ms
+SUCCESS: Executed 1 tests in 410ms
 
 SUCCESS
 ```
@@ -685,7 +685,7 @@ automarking.taskC.BreakingAndRepairing
 
   Test Test trains get stuck on broken track when it breaks PASSED
 
-SUCCESS: Executed 1 tests in 599ms
+SUCCESS: Executed 1 tests in 296ms
 
 SUCCESS
 ```
@@ -695,7 +695,7 @@ automarking.taskC.BreakingAndRepairing
 
   Test On the tick a track should break, all trains should move PASSED
 
-SUCCESS: Executed 1 tests in 585ms
+SUCCESS: Executed 1 tests in 268ms
 
 SUCCESS
 ```
@@ -709,7 +709,7 @@ automarking.taskC.BreakingAndRepairing
       at app//automarking.taskC.BreakingAndRepairing.trainsStcuukDontTakeLoads(BreakingAndRepairing.java:389)
 
 
-FAILURE: Executed 1 tests in 606ms (1 failed)
+FAILURE: Executed 1 tests in 348ms (1 failed)
 
 FAILURE
 ```
@@ -723,7 +723,7 @@ automarking.taskC.RepairTrainAndMechanics
       at automarking.taskC.RepairTrainAndMechanics.repairTrainDoesntDamageNormalTrack(RepairTrainAndMechanics.java:39)
 
 
-FAILURE: Executed 1 tests in 568ms (1 failed)
+FAILURE: Executed 1 tests in 381ms (1 failed)
 
 FAILURE
 ```
@@ -737,7 +737,7 @@ automarking.taskC.RepairTrainAndMechanics
       at automarking.taskC.RepairTrainAndMechanics.repairTrainDoesntDamageBreakableTrack(RepairTrainAndMechanics.java:64)
 
 
-FAILURE: Executed 1 tests in 575ms (1 failed)
+FAILURE: Executed 1 tests in 423ms (1 failed)
 
 FAILURE
 ```
@@ -751,7 +751,7 @@ automarking.taskC.RepairTrainAndMechanics
       at app//automarking.taskC.RepairTrainAndMechanics.repairTrainMoveOnBrokenTrack(RepairTrainAndMechanics.java:93)
 
 
-FAILURE: Executed 1 tests in 593ms (1 failed)
+FAILURE: Executed 1 tests in 397ms (1 failed)
 
 FAILURE
 ```
@@ -765,7 +765,7 @@ automarking.taskC.RepairTrainAndMechanics
       at automarking.taskC.RepairTrainAndMechanics.repairTrainPicksUpPassengersAndMechanics(RepairTrainAndMechanics.java:141)
 
 
-FAILURE: Executed 1 tests in 572ms (1 failed)
+FAILURE: Executed 1 tests in 421ms (1 failed)
 
 FAILURE
 ```
@@ -779,7 +779,7 @@ automarking.taskC.RepairTrainAndMechanics
       at automarking.taskC.RepairTrainAndMechanics.repairTrainOneMechanic(RepairTrainAndMechanics.java:169)
 
 
-FAILURE: Executed 1 tests in 585ms (1 failed)
+FAILURE: Executed 1 tests in 431ms (1 failed)
 
 FAILURE
 ```
@@ -793,7 +793,7 @@ automarking.taskC.RepairTrainAndMechanics
       at app//automarking.taskC.RepairTrainAndMechanics.repairBoostWHenInbound(RepairTrainAndMechanics.java:201)
 
 
-FAILURE: Executed 1 tests in 589ms (1 failed)
+FAILURE: Executed 1 tests in 449ms (1 failed)
 
 FAILURE
 ```
@@ -807,7 +807,7 @@ automarking.taskC.RepairTrainAndMechanics
       at app//automarking.taskC.RepairTrainAndMechanics.repairTrainThreeMechanics(RepairTrainAndMechanics.java:235)
 
 
-FAILURE: Executed 1 tests in 576ms (1 failed)
+FAILURE: Executed 1 tests in 483ms (1 failed)
 
 FAILURE
 ```
@@ -821,7 +821,7 @@ automarking.taskC.RepairTrainAndMechanics
       at automarking.taskC.RepairTrainAndMechanics.inboundFromStationMechanics(RepairTrainAndMechanics.java:261)
 
 
-FAILURE: Executed 1 tests in 564ms (1 failed)
+FAILURE: Executed 1 tests in 486ms (1 failed)
 
 FAILURE
 ```
